@@ -1,0 +1,84 @@
+
+<div class="admission-container">
+
+  <h1>Patient Admission Form</h1>
+  <p>Enter patient and admission details</p>
+
+  <div class="form-card">
+
+    <h2>Patient Details</h2>
+
+    <div class="form-group">
+      <label>Patient Name</label>
+      <input
+        type="text"
+        name="patientName"
+        [(ngModel)]="patientName"
+        placeholder="Enter patient name">
+    </div>
+
+    <div class="form-group">
+      <label>Age</label>
+      <input
+        type="number"
+        name="age"
+        [(ngModel)]="age"
+        placeholder="Enter age">
+    </div>
+
+    <div class="form-group">
+      <label>Gender</label>
+      <select name="gender" [(ngModel)]="gender">
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Mobile Number</label>
+      <input
+        type="text"
+        name="mobileNumber"
+        [(ngModel)]="mobileNumber"
+        placeholder="Enter mobile number">
+    </div>
+
+    <hr>
+
+    <h2>Admission Details</h2>
+
+    <div class="form-group">
+      <label>Admission Date</label>
+      <input
+        type="date"
+        name="admissionDate"
+        [(ngModel)]="admissionDate">
+    </div>
+
+    <div class="form-group">
+      <label>Room Number</label>
+      <input
+        type="text"
+        name="roomNumber"
+        [(ngModel)]="roomNumber"
+        placeholder="Enter room number">
+    </div>
+
+    <div class="form-group">
+      <label>Diagnosis</label>
+      <input
+        type="text"
+        name="diagnosis"
+        [(ngModel)]="diagnosis"
+        placeholder="Enter diagnosis">
+    </div>
+
+   <button type="button" (click)="submitAdmission()">
+  Submit Admission
+</button>
+
+  </div>
+</div>
+

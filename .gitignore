@@ -1,0 +1,21 @@
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Angular
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+# ASP.NET Core configuration and secrets
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.*.json

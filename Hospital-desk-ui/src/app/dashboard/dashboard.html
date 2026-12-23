@@ -1,0 +1,33 @@
+
+<div class="dashboard-container">
+  
+
+  <h1>Hospital Desk Dashboard</h1>
+  <p class="subtitle">Insurance Claims Overview</p>
+ 
+  <div class="dashboard-cards">
+
+   <div class="card total">
+  <h3>Total Claims</h3>
+  <h2> {{ dashboardData().totalClaims }}</h2>
+</div>
+
+    <div class="card approved">
+      <h3>Approved Claims</h3>
+      <h2>{{ dashboardData().approvedClaims }}</h2>
+    </div>
+
+    <div class="card process">
+      <h3>In Process Claims</h3>
+      <h2>{{ dashboardData().inProcessClaims }}</h2>
+    </div>
+
+    <div class="card rejected">
+      <h3>Rejected Claims</h3>
+      <h2>{{ dashboardData().rejectedClaims }}</h2>
+    </div>
+
+  </div>
+
+</div>
+
