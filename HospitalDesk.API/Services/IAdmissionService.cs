@@ -6,7 +6,7 @@ namespace HospitalDesk.API.Services
     {
         Task<Admission> AddAdmissionAsync(AdmissionCreateDto dto);
 
-        Task<List<Admission>> GetAdmissionsAsync();
+        Task<List<Admission>> GetAdmissionsAsync(int pageIndex,int pageLength);
 
         Task<Admission?> GetAdmissionByIdAsync(int id);
     }

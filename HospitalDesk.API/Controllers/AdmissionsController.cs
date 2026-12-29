@@ -21,7 +21,17 @@ namespace HospitalDesk.API.Controllers
         [HttpGet]
         public async Task<IActionResult> GetAdmissions(int pageIndex,int pageLegth)
         {
-            var admissions = await _admissionService.GetAdmissionsAsync();
+            if (pageIndex <= 0)
+            {
+                return BadRequest($"{pageIndex} should be 1 or more.");
+            }
+
+            if (pageLegth <= 0)
+            {
+                return BadRequest($"{pageLegth} should be 1 or more.");
+            }
+
+            var admissions = await _admissionService.GetAdmissionsAsync(pageIndex, pageLegth);
 
             return Ok(admissions);
         }

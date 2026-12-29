@@ -7,6 +7,6 @@ namespace HospitalDesk.API.Repositories
 
         Task<Admission?> GetByIdAsync(int id);
 
-        Task<List<Admission>> GetAllAsync();
+        Task<List<Admission>> GetAllAsync(int pageIndex, int pageLength);
     }
 }
