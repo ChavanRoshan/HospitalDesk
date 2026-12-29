@@ -5,7 +5,7 @@
         public List<T> Data { get; set; } = new();
 
         public int pageIndex { get; set; }
-        public int PageLength { get; set; }
+        public int pageLength { get; set; }
         public int TotalRecords { get; set; }
         public int TotalPages { get; set; }
 
