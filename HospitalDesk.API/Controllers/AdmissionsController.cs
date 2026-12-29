@@ -19,7 +19,7 @@ namespace HospitalDesk.API.Controllers
 
         // GET: api/Admissions
         [HttpGet]
-        public async Task<IActionResult> GetAdmissions()
+        public async Task<IActionResult> GetAdmissions(int pageIndex,int pageLegth)
         {
             var admissions = await _admissionService.GetAdmissionsAsync();
 
