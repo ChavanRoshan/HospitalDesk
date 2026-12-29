@@ -57,11 +57,32 @@ namespace HospitalDesk.API.Services
             return claim;
         }
 
-        // Get All Claims
-        public async Task<List<InsuranceClaim>> GetClaimsAsync()
+       
+
+        public async Task<PagedResponseDto<InsuranceClaim>> GetClaimsAsync(int pageIndex,int pageLength)
         {
-            return await _claimRepository.GetAllAsync();
+            var claims = await _claimRepository.GetAllAsync(
+                pageIndex, pageLength);
+
+            var totalRecords = await _claimRepository.GetTotalCountAsync();
+
+            var totalPages = (int)Math.Ceiling(
+                (double)totalRecords / pageLength);
+
+            return new PagedResponseDto<InsuranceClaim>
+            {
+                Data = claims,
+                pageIndex = pageIndex,
+                pageLength = pageLength,
+                TotalRecords = totalRecords,
+                TotalPages = totalPages
+            };
         }
+
+
+
+
+
 
         // Get Claim By Id
         public async Task<InsuranceClaim?> GetClaimByIdAsync(int id)

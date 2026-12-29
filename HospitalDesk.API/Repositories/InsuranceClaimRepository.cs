@@ -33,13 +33,24 @@ namespace HospitalDesk.API.Repositories
                 .FirstOrDefaultAsync(c => c.ClaimId == id);
         }
 
-        // Get All Claims
-        public async Task<List<InsuranceClaim>> GetAllAsync()
+       
+
+        public async Task<List<InsuranceClaim>> GetAllAsync(int pageIndex,int pageLength)
         {
             return await _context.InsuranceClaims
+                .AsNoTracking()
                 .Include(c => c.Admission)
                 .Include(c => c.InsurancePolicy)
+                .OrderBy(c => c.ClaimId)
+                .Skip((pageLength - 1) * pageIndex)
+                .Take(pageLength)
                 .ToListAsync();
+        }
+
+        
+        public async Task<int> GetTotalCountAsync()
+        {
+            return await _context.InsuranceClaims.CountAsync();
         }
     }
 }
