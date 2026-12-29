@@ -32,10 +32,12 @@ namespace HospitalDesk.API.Repositories
         }
 
         // Get All Admissions
-        public async Task<List<Admission>> GetAllAsync()
+        public async Task<List<Admission>> GetAllAsync(int pageIndex, int pageLength)
         {
             return await _context.Admissions
                 .Include(a => a.Patient)
+                .Skip((pageIndex - 1) * pageLength)
+                .Take(pageLength)
                 .ToListAsync();
         }
     }

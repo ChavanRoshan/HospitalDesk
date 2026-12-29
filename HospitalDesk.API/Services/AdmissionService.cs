@@ -19,8 +19,7 @@ namespace HospitalDesk.API.Services
         }
 
         // Add Admission
-        public async Task<Admission?> AddAdmissionAsync(
-            AdmissionCreateDto dto)
+        public async Task<Admission?> AddAdmissionAsync(AdmissionCreateDto dto)
         {
             // Check whether patient exists
             var patient = await _patientRepository
@@ -45,9 +44,9 @@ namespace HospitalDesk.API.Services
         }
 
         // Get All Admissions
-        public async Task<List<Admission>> GetAdmissionsAsync()
+        public async Task<List<Admission>> GetAdmissionsAsync(int pageIndex, int pageLength)
         {
-            return await _admissionRepository.GetAllAsync();
+            return await _admissionRepository.GetAllAsync(pageIndex, pageLength);
         }
 
         // Get Admission By Id
