@@ -11,9 +11,7 @@ namespace HospitalDesk.API.Repositories
 
        
 
-        Task<List<InsuranceClaim>> GetAllAsync(
-          int pageIndex,
-          int pageLength);
+        Task<List<InsuranceClaim>> GetAllAsync(int pageIndex,int pageLength);
 
         Task<int> GetTotalCountAsync();
     }

@@ -18,9 +18,7 @@ namespace HospitalDesk.API.Controllers
         }
 
          [HttpGet]
-        public async Task<IActionResult> GetAllClaims(
-            int pageIndex = 1,
-            int pageLength = 10)
+        public async Task<IActionResult> GetAllClaims(int pageIndex = 1,int pageLength = 10)
         {
             if (pageIndex < 1 || pageLength < 1)
                 return BadRequest("Invalid pagination parameters.");
