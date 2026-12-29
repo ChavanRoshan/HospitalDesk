@@ -9,11 +9,11 @@ namespace HospitalDesk.API.Repositories
 
         Task<InsuranceClaim?> GetByIdAsync(int id);
 
-        //Task<List<InsuranceClaim>> GetAllAsync();
+       
 
         Task<List<InsuranceClaim>> GetAllAsync(
-          int pageNumber,
-          int pageSize);
+          int pageIndex,
+          int pageLength);
 
         Task<int> GetTotalCountAsync();
     }

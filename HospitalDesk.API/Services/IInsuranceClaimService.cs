@@ -9,11 +9,9 @@ namespace HospitalDesk.API.Services
         Task<InsuranceClaim?> AddClaimAsync(
             InsuranceClaimCreateDto dto);
 
-        // Task<List<InsuranceClaim>> GetClaimsAsync();
+     
 
-        Task<PagedResponseDto<InsuranceClaim>> GetClaimsAsync(
-           int pageNumber,
-           int pageSize);
+        Task<PagedResponseDto<InsuranceClaim>> GetClaimsAsync(int pageIndex,int pageLength);
 
 
         Task<InsuranceClaim?> GetClaimByIdAsync(int id);

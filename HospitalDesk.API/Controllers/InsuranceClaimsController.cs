@@ -17,37 +17,22 @@ namespace HospitalDesk.API.Controllers
             _claimService = claimService;
         }
 
-        // GET: api/InsuranceClaims
-        //[HttpGet]
-        //public async Task<IActionResult> GetAllClaims()
-        //{
-        //    var claims = await _claimService.GetClaimsAsync();
-        //    return Ok(claims);
-        //}
-
-
-
-
-        [HttpGet]
+         [HttpGet]
         public async Task<IActionResult> GetAllClaims(
-            int pageNumber = 1,
-            int pageSize = 10)
+            int pageIndex = 1,
+            int pageLength = 10)
         {
-            if (pageNumber < 1 || pageSize < 1)
+            if (pageIndex < 1 || pageLength < 1)
                 return BadRequest("Invalid pagination parameters.");
 
-            if (pageSize > 100)
+            if (pageLength > 100)
                 return BadRequest("Page size cannot exceed 100.");
 
             var claims = await _claimService.GetClaimsAsync(
-                pageNumber, pageSize);
+                pageIndex, pageLength);
 
             return Ok(claims);
         }
-
-
-
-
 
 
         // GET: api/InsuranceClaims/1
